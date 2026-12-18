@@ -11,7 +11,7 @@ export const me = {
   name: "Connor Madriago",
   say: "Mechanical engineering student at the University of Michigan, class of 2029. I design and build mechanisms and robots, along with the electronics and code that run them.",
   meta: "Dean's List and University Honors, Winter 2026. Michigan Research and Discovery Scholars. Summer 2026 at Shanghai Jiao Tong University.",
-  tools: "SolidWorks, Fusion 360, Siemens NX, KiCad, MATLAB, Python, C++, Arduino, Teensy, ESP32. Shop-trained at U-M's Wilson Center: sheet-metal shear, punch and brake, band saw, drill press, tapping.",
+  tools: "SolidWorks, Fusion 360, Siemens NX, KiCad, MATLAB, Python, C++, Arduino, Teensy, ESP32. Shop-trained at U-M's Wilson Center on the manual mill, sheet-metal shear, punch and brake, band saw, drill press and tapping; now making jig blocks.",
   resume: "assets/doc/connor-madriago-resume.pdf",
   note: "Open to summer 2027 internships.",
   links: [
@@ -455,7 +455,7 @@ const all = [
     id: "dj",
     group: "projects",
     title: "DJ controller",
-    line: "Solo project: a parametric Fusion 360 enclosure and four custom PCBs. Cut the hub's worst ground drop ==from 1,001 mV to 12 mV==.",
+    line: "Designed solo: a parametric Fusion 360 enclosure, printed button mechanisms and four custom PCBs. Cut the hub's worst ground drop ==from 1,001 mV to 12 mV==.",
     when: "2026",
     cover: img("dj-cad-whole.jpg", 1800, 1108, "CAD render of a full-size DJ controller with two jog wheels, a mixer in the middle and a screen at the back."),
     stamp: ["1,852 timeline features", "4 boards, 441 footprints"],
@@ -533,7 +533,7 @@ const all = [
           ]),
           text("How I use AI agents", [
             "I direct AI coding agents that drive KiCad and Fusion 360 through tool bridges, including a Fusion 360 bridge I set up so an agent can read and edit the model. I set the architecture and the pass criteria, and nothing is kept until I have checked it.",
-            "The design calls are mine: the three-module layout, the plunger pads below, [the other calls to list].",
+            "The design calls are mine, from the three-module layout to the plunger pads below.",
           ])
         ),
       ]),
@@ -595,7 +595,7 @@ const all = [
     id: "gridnode",
     group: "projects",
     title: "GridNode",
-    line: "==Second Prize==, Shanghai Division, in a field of 205 teams. I delivered our pitch.",
+    line: "Pitched our design to the judges and won ==Second Prize==, Shanghai Division, out of 205 teams.",
     when: "2026",
     cover: img("gridnode-os.jpg", 1280, 800, "A dark engineering dashboard showing a 3D layout of a charging site with a compute container, transformer and chargers."),
     stamp: ["205 teams entered", "60 reached the final"],
@@ -649,17 +649,17 @@ const all = [
     id: "local-ai",
     group: "side",
     title: "Local models and agents",
-    line: "Built my own local AI stack: a 262k-context model at ==39.7 tok/s== on a laptop, and agents that run on it.",
+    line: "Built my own local AI stack: a 262k-context model at ==50 to 60 tok/s==, up to 85, on a laptop, and agents that run on it.",
     when: "2026",
     cover: img("autopilot-plan.jpg", 1600, 928, "Control panel showing a goal broken into a checklist of completed steps."),
-    stamp: ["39.7 tok/s median, 262k context", "one laptop, no cloud"],
+    stamp: ["50 to 60 tok/s, up to 85", "262k context, one laptop, no cloud"],
     specs: [
       ["Machine", "MacBook Pro, M4 Max, 128 GB"],
       ["Serving now", "Qwen3.8 Flash Next with an MTP head, llama.cpp under Hermes Agent"],
-      ["Measured", "39.7 tok/s median generation, 56.5% of drafted tokens accepted"],
+      ["Measured", "50 to 60 tok/s generation, up to 85; 70 to 90% of drafted tokens accepted"],
       ["Built on it", "Game autopilot, DMX light show, overnight coding agent"],
     ],
-    lede: "Since March I have been running open models on my own laptop: Qwen3.6 and 3.8 in 27B, 35B-A3B and Flash Next sizes, plus Gemma, GLM and Llama for comparison. I started in LM Studio, built llama.cpp from source in April, and now serve a 262k-context model with a multi-token-prediction head under Hermes Agent at ==39.7 tokens per second== median. Then I build agents on top of it.",
+    lede: "Since March I have been running open models on my own laptop: Qwen3.6 and 3.8 in 27B, 35B-A3B and Flash Next sizes, plus Gemma, GLM and Llama for comparison. I started in LM Studio, built llama.cpp from source in April, and now serve a 262k-context model with a multi-token-prediction head under Hermes Agent at ==50 to 60 tokens per second==, peaking around 85. Then I build agents on top of it.",
     facts: [
       ["When", "March 2026 to now"],
       ["Where", "Personal projects"],
@@ -679,7 +679,7 @@ const all = [
           text("Multi-token prediction", [
             "Flash Next ships with an optional MTP head: a small extra network that guesses the next three tokens, which the main model then checks in a single pass. Every accepted guess is a token that did not need its own forward pass.",
             "Hermes rebuilds its model catalog every six hours and dropped my custom entry each time. I wrote a ten-line patch so an entry pairing the model with its Q4_0 MTP head and vision projector survives the refresh, hard-linked the 84 GB of weights from LM Studio's folder instead of copying them, and wrote recovery steps for after Hermes updates.",
-            "Over 4,062 requests the head's guesses were accepted 56.5% of the time, about 2.84 tokens per step.",
+            "Over 4,062 requests in early November the head's guesses were accepted 56.5% of the time, about 2.84 tokens per step. Once I tuned the server so agents stop competing for it, acceptance runs 70 to 90% and generation 50 to 60 tokens per second.",
           ])
         ),
         stack(
@@ -692,7 +692,7 @@ const all = [
               ["Speculation", "MTP head, Q4_0, 2.2 GB, draft depth 3"],
               ["Context", "262,144 tokens, 4 slots sharing one KV cache"],
               ["KV cache", "q8_0 keys and values, flash attention on"],
-              ["Generation", "39.7 tok/s median, 71.9 best"],
+              ["Generation", "50 to 60 tok/s, up to 85"],
               ["Prompt processing", "369 tok/s median, 529 best"],
               ["Largest prompt", "204,100 tokens"],
             ],
@@ -852,7 +852,7 @@ const all = [
     id: "baja",
     group: "teams",
     title: "Michigan Baja Racing",
-    line: "Suspension subteam. Rebuilt the CVTs on several of the team's off-road cars.",
+    line: "Suspension subteam. Tore down and rebuilt the CVTs on several of the team's off-road cars.",
     when: "2026 to now",
     cover: { plate: ["Baja", "Suspension subteam"] },
     specs: [["Role", "Team member, suspension"], ["Where", "University of Michigan"]],
@@ -871,23 +871,23 @@ const all = [
     blocks: [],
   },
   {
-    id: "roblox",
-    group: "side",
-    title: "Roblox launch game",
-    line: "Directed AI coding agents through a full Roblox game: server-checked remotes, session-locked saves and ==1,112 automated tests==.",
-    when: "2026",
-    cover: { plate: ["Roblox", "Pre-launch"] },
+    id: "robot",
+    group: "projects",
+    title: "Room-cleaning robot",
+    line: "Solo build, early stages: a one-arm mobile robot that puts clothes in the hamper, bins trash and puts shoes away, with a local AI model choosing what to pick up.",
+    when: "2026 to now",
+    cover: { plate: ["Robot", "Work in progress"] },
     specs: [
-      ["Role", "Designer and director. Most of the code was written by AI agents under rules I set"],
-      ["Built with", "Luau, Rojo, Lune tests, Roblox Studio, Claude Code"],
-      ["When", "July to December 2026"],
-      ["Status", "Pre-launch, December 2026. [Public name and launch date]"],
+      ["Status", "Early stages: requirements set, architecture chosen, CAD next"],
+      ["Brains", "Local vision model on my Mac over Wi-Fi; Teensy and ESP32 run the motors"],
+      ["Hardware", "One geared arm and gripper, 3D-printed and machined parts"],
+      ["Target", "Under $70 in new parts; runs for hours on its own"],
     ],
-    detail: "Players launch an astronaut across Jupiter's moons and collect creatures along the way. I make the game's economy and pricing calls, and every new feature ships switched off behind a flag until I have played it.",
+    detail: "I set the jobs in priority order: clothes into a low hamper first, then trash, then shoes. The AI runs off-board on my laptop and only picks targets; motor limits, stall timeouts and an emergency stop that cuts motor power stay in firmware and hardware.",
     blocks: [],
   },
 ];
 
 // Display order on the index and for Previous/Next on the sheets.
-const order = ["gap-vehicle", "rov", "dj", "tracker", "drone-swarm", "gridnode", "frc", "baja", "masa", "atombot", "local-ai", "roblox"];
+const order = ["gap-vehicle", "rov", "dj", "drone-swarm", "tracker", "robot", "gridnode", "frc", "baja", "masa", "atombot", "local-ai"];
 export const items = order.map((id) => all.find((it) => it.id === id));
