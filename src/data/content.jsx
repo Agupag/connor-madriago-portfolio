@@ -9,9 +9,9 @@ const stack = (...items) => ({ type: "stack", items });
 
 export const me = {
   name: "Connor Madriago",
-  say: "Mechanical engineering student at the University of Michigan, class of 2029. I build robots and the electronics and code that run them.",
-  meta: "Dean's List and University Honors, Winter 2026. Michigan Research and Discovery Scholars.",
-  tools: "SolidWorks, Fusion 360, Siemens NX, KiCad, MATLAB, Python, C++, Arduino",
+  say: "Mechanical engineering student at the University of Michigan, class of 2029. I design and build mechanisms and robots, along with the electronics and code that run them.",
+  meta: "Dean's List and University Honors, Winter 2026. Michigan Research and Discovery Scholars. Summer 2026 at Shanghai Jiao Tong University.",
+  tools: "SolidWorks, Fusion 360, Siemens NX, KiCad, MATLAB, Python, C++, Arduino, Teensy, ESP32. Shop-trained at U-M's Wilson Center: sheet-metal shear, punch and brake, band saw, drill press, tapping.",
   resume: "assets/doc/connor-madriago-resume.pdf",
   note: "Open to summer 2027 internships.",
   links: [
@@ -36,7 +36,7 @@ const all = [
     id: "gap-vehicle",
     group: "projects",
     title: "Gap-crossing vehicle",
-    line: "Built the electronics and wrote both Arduino programs. Crossed ==400 mm in about 10 s==: twice the required gap in a twelfth of the time.",
+    line: "Co-designed the servo linkage and drawer-slide mechanism, built the electronics and wrote both Arduino programs. Crossed ==400 mm in about 10 s==: twice the required gap in a twelfth of the time.",
     when: "2026",
     cover: heroPhoto,
     stamp: ["Asked: 200 mm in 2 min", "Tested: 400 mm in about 10 s"],
@@ -94,7 +94,8 @@ const all = [
           text("How it works", [
             "Four servos swing acrylic linkages that push the front and rear wheel modules out along steel drawer slides. Each side is a four-bar linkage with one degree of freedom, so a single servo angle sets how far it extends. At least four wheels are on a table at every point in the crossing.",
             "There were two versions of the control. The flowchart in our report runs on timing alone: extend the arms 48°, drive for 2.3 s, stop. The firmware I wrote later adds a downward ultrasonic sensor. Five readings past 20 cm mean the nose is over the gap, and when the readings come back under 20 cm the far wheels are on the table, so the motors stop and the arms retract.",
-          ])
+          ]),
+          text("Sizing the arm servos", ["The arm joint needed 11.7 kg·cm to hold the extended module. With a safety factor of 2 that is 23.4 kg·cm, so we used 35 kg·cm servos."])
         ),
         stack(
           text("Electronics", [
@@ -149,10 +150,7 @@ const all = [
           img("gap-vehicle-control-algorithm.png", 1000, 1310, "Flowchart of the launch loop: compress arms, expand arms, send go, wait, send stop, compress arms, repeat."),
           "The crossing sequence as drawn in our report. Left column is Arduino A, right is Arduino B."
         ),
-        stack(
-          fig(img("gap-vehicle-extra-6.jpg", 1800, 602, "Exploded CAD view of the three chassis plates with standoffs, driver boards and the honeycomb shell."), "Chassis plates, exploded.", [], { bare: true }),
-          text("Sizing the arm servos", ["The arm joint needed 11.7 kg·cm to hold the extended module. With a safety factor of 2 that is 23.4 kg·cm, so we used 35 kg·cm servos."])
-        ),
+        fig(img("gap-vehicle-extra-6.jpg", 1800, 602, "Exploded CAD view of the three chassis plates with standoffs, driver boards and the honeycomb shell."), "Chassis plates, exploded.", [], { bare: true }),
       ]),
     ],
   },
@@ -184,6 +182,7 @@ const all = [
     hero: {
       type: "model",
       src: "assets/model/rov.glb",
+      poster: "assets/img/rov-frame-side-lit.jpg",
       alt: "Line drawing of the ROV's CAD model, slowly turning.",
       caption: "The team's CAD assembly, the same file the simulator loads. Drag to turn it.",
       notes: [
@@ -461,22 +460,23 @@ const all = [
     cover: img("dj-cad-whole.jpg", 1800, 1108, "CAD render of a full-size DJ controller with two jog wheels, a mixer in the middle and a screen at the back."),
     stamp: ["1,852 timeline features", "4 boards, 441 footprints"],
     specs: [
-      ["Status", "Designed and checked; fabrication next"],
+      ["Status", "Designed and checked; frame mostly printed, boards next"],
       ["Boards", "Hub, deck front, deck rear, jog LED ring"],
       ["Brains", "Teensy 4.1 hub, ESP32-S3 in each deck"],
       ["Tools", "Fusion 360, KiCad 10, AI agents under my review"],
     ],
-    lede: "A four-channel DJ controller I'm designing myself, from the case down to the circuit boards. Reworking the hub board's ground return cut its worst voltage drop ==from 1,001 mV to 12 mV==. The enclosure and all four boards are designed and checked; fabrication is next.",
+    lede: "A four-channel DJ controller I'm designing myself, from the case and the button mechanisms down to the circuit boards. Reworking the hub board's ground return cut its worst voltage drop ==from 1,001 mV to 12 mV==. The enclosure and all four boards are designed and checked, most of the frame is printed and the parts are in hand; ordering the boards is next.",
     facts: [
       ["When", "June 2026 to now"],
       ["Where", "Personal project"],
       ["Team", "Solo. I direct AI agents for the KiCad scripting and check every change"],
-      ["Status", "Enclosure CAD and four boards designed and checked; fabrication next"],
+      ["Status", "Enclosure CAD and four boards designed and checked. Frame mostly printed and parts in hand; boards not ordered yet"],
       ["Built with", "Fusion 360, KiCad 10, Teensy 4.1, ESP32-S3, Python"],
     ],
     hero: {
       type: "model",
       src: "assets/model/dj-enclosure.glb",
+      poster: "assets/img/dj-cad-whole.jpg",
       look: "lines",
       zUp: false,
       alt: "3D model of the DJ controller enclosure, slowly turning.",
@@ -532,7 +532,23 @@ const all = [
             "Every edit followed the same gate: back up the board file with a checksum, make one change, re-run the checks, compare with the numbers before. I stopped one step halfway when it turned out to rest on a wrong assumption, and planned it again.",
           ]),
           text("How I use AI agents", [
-            "I direct AI coding agents that drive KiCad and Fusion 360 through tool bridges. I set the architecture and the pass criteria, and nothing is kept until I have checked it.",
+            "I direct AI coding agents that drive KiCad and Fusion 360 through tool bridges, including a Fusion 360 bridge I set up so an agent can read and edit the model. I set the architecture and the pass criteria, and nothing is kept until I have checked it.",
+            "The design calls are mine: the three-module layout, the plunger pads below, [the other calls to list].",
+          ])
+        ),
+      ]),
+      cols([
+        text("Pads that reach their switches", [
+          "The tact switches I already owned are only 3.98 mm tall, which left a 6.4 mm gap between the switch and the underside of each pad. A flat 2 mm silicone pad can't bridge that, so I borrowed the idea from mechanical keyboards: a printed translucent PETG plunger per pad.",
+          "Each plunger is 21.4 mm square in a 22 mm guide, 0.3 mm of clearance per side, with a chamfered foot that centres it on the switch. A 24 mm silicone pad sits on top, trapped by the 22 mm opening in the top plate, so a press anywhere on the pad reaches the switch and the LED underneath shines through.",
+        ]),
+        stack(
+          text("The rest of the controls", [
+            "CUE and PLAY use the same idea with a round printed cap: a 21.7 mm body guided by the plate hole and a 25 mm flange that stops it rattling. The 70 smaller buttons press onto taller 6 × 6 × 13 mm switches through 3.1 mm press-fit sockets in their caps.",
+            "Each jog wheel is a 190 mm platter turning on a 6001 bearing around a fixed 70 mm centre post. A magnetic encoder reads 4,096 positions per turn; touching the top versus grabbing the rim tells scratching from nudging.",
+          ]),
+          text("Making the parts", [
+            "I designed single-cavity test pieces to check the 0.3 mm fit and the 3.1 mm press fit before printing the full run. The 32 pads will be hand-cut from 2 mm translucent silicone sheet against a printed template: laser-cutting chars silicone, and a die-cut run was not worth the price.",
           ])
         ),
       ]),
@@ -552,7 +568,7 @@ const all = [
       cols(
         [
           fig(img("dj-pcb-faders-encoders.jpg", 1400, 1050, "A hand holding the main circuit board of a commercial DJ controller, with a fader, buttons and encoders."), "The main board from a commercial controller, opened up for reference."),
-          fig(img("dj-teensy-breadboard.jpg", 1400, 1866, "A Teensy microcontroller board plugged into a breadboard on a wooden table."), "An early bench test in April 2026, before the design work: a Teensy on a breadboard."),
+          fig(img("dj-teensy-breadboard.jpg", 1400, 1866, "A Teensy microcontroller board plugged into a breadboard on a wooden table."), "An early bench test in April 2026, before the design work: a Teensy on a breadboard. The project started with taking apart an old iPad DJ controller and tracing its board with a multimeter to see what a Teensy could read."),
         ],
         "left"
       ),
@@ -840,7 +856,7 @@ const all = [
     when: "2026 to now",
     cover: { plate: ["Baja", "Suspension subteam"] },
     specs: [["Role", "Team member, suspension"], ["Where", "University of Michigan"]],
-    detail: "Took the CVTs apart, rebuilt them and worked through how they are designed.",
+    detail: "Took the CVTs apart, rebuilt them and worked through how they are designed. New-member project: repairing the CVT cases on four of the team's older cars before Winter Baja, and learning how a CVT case is made and fixed.",
     blocks: [],
   },
   {
@@ -854,8 +870,24 @@ const all = [
     detail: "CAD team member on the landing pad subsystem.",
     blocks: [],
   },
+  {
+    id: "roblox",
+    group: "side",
+    title: "Roblox launch game",
+    line: "Directed AI coding agents through a full Roblox game: server-checked remotes, session-locked saves and ==1,112 automated tests==.",
+    when: "2026",
+    cover: { plate: ["Roblox", "Pre-launch"] },
+    specs: [
+      ["Role", "Designer and director. Most of the code was written by AI agents under rules I set"],
+      ["Built with", "Luau, Rojo, Lune tests, Roblox Studio, Claude Code"],
+      ["When", "July to December 2026"],
+      ["Status", "Pre-launch, December 2026. [Public name and launch date]"],
+    ],
+    detail: "Players launch an astronaut across Jupiter's moons and collect creatures along the way. I make the game's economy and pricing calls, and every new feature ships switched off behind a flag until I have played it.",
+    blocks: [],
+  },
 ];
 
 // Display order on the index and for Previous/Next on the sheets.
-const order = ["gap-vehicle", "dj", "rov", "tracker", "drone-swarm", "gridnode", "frc", "baja", "masa", "atombot", "local-ai"];
+const order = ["gap-vehicle", "rov", "dj", "tracker", "drone-swarm", "gridnode", "frc", "baja", "masa", "atombot", "local-ai", "roblox"];
 export const items = order.map((id) => all.find((it) => it.id === id));

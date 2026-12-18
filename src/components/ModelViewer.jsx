@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -19,23 +19,44 @@ function useNear(ref) {
   return near;
 }
 
+// Some browsers (locked-down work laptops, remote desktops, VMs) have no WebGL.
+// Check before creating a renderer, because a renderer that throws would take the whole page down.
+let glOk;
+function hasWebGL() {
+  if (glOk === undefined) {
+    try {
+      const c = document.createElement("canvas");
+      glOk = !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+    } catch {
+      glOk = false;
+    }
+  }
+  return glOk;
+}
+
 const cssColor = (name) => new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
 
 // Draws a CAD model the way a drafter would: paper-coloured faces, ink edges.
 // `notes` pin numbered balloons to points given in the model's own coordinates.
-export default function ModelViewer({ src, notes = [], zUp = true, alt, interactive = true, look = "lines" }) {
+function Viewer({ src, notes = [], zUp = true, alt, interactive = true, look = "lines", poster }) {
   const wrap = useRef(null);
   const tags = useRef([]);
-  const [state, setState] = useState("loading");
+  const [state, setState] = useState(() => (hasWebGL() ? "loading" : "nogl"));
   const [moved, setMoved] = useState(false);
   // Do not fetch the model until the viewer is near the screen.
   const near = useNear(wrap);
 
   useEffect(() => {
-    if (!near) return;
+    if (!near || state === "nogl") return;
     const el = wrap.current;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      setState("nogl");
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     el.prepend(renderer.domElement);
     renderer.domElement.setAttribute("role", "img");
@@ -181,6 +202,8 @@ export default function ModelViewer({ src, notes = [], zUp = true, alt, interact
     };
   }, [src, zUp, interactive, look, near]);
 
+  if (state === "nogl") return <Still poster={poster} alt={alt} interactive={interactive} />;
+
   return (
     <div ref={wrap} className="model">
       {state === "ready" &&
@@ -194,4 +217,32 @@ export default function ModelViewer({ src, notes = [], zUp = true, alt, interact
       {state === "ready" && interactive && !moved && <span className="model__hint">Drag to turn it</span>}
     </div>
   );
+}
+
+// Shown instead of the 3D view when the browser cannot draw it.
+function Still({ poster, alt, interactive }) {
+  return (
+    <div className="model">
+      {poster ? (
+        <img className="model__still" src={poster} alt={alt || ""} />
+      ) : (
+        interactive && <div className="model__wait">This browser can't show the 3D model.</div>
+      )}
+    </div>
+  );
+}
+
+// If anything in the 3D view fails while drawing, show the still instead of blanking the page.
+class Guard extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? <Still {...this.props} /> : <Viewer {...this.props} />;
+  }
+}
+
+export default function ModelViewer(props) {
+  return <Guard {...props} />;
 }
