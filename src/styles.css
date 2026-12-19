@@ -248,6 +248,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .fig__frame--model canvas:active { cursor: grabbing; }
 .model__wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--graphite); }
 .model__hint { position: absolute; left: 12px; bottom: 10px; font-family: var(--hand); color: var(--red); font-size: 1rem; pointer-events: none; }
+.model__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .model__tag { position: absolute; transform: translate(-50%, -50%); pointer-events: none; opacity: 1 !important; }
 .fig__frame--embed { background: #06080c; overflow: hidden; }
 .fig__frame--embed > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.82; }

@@ -56,7 +56,7 @@ export function Media({ media, eager, className, still = false }) {
     const poster = <img className={className} src={media.img} alt="" />;
     return (
       <Suspense fallback={poster}>
-        <ModelViewer src={media.model} alt={media.alt} interactive={false} />
+        <ModelViewer src={media.model} alt={media.alt} poster={media.img} interactive={false} />
       </Suspense>
     );
   }

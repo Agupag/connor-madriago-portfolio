@@ -9,9 +9,9 @@ const stack = (...items) => ({ type: "stack", items });
 
 export const me = {
   name: "Connor Madriago",
-  say: "Mechanical engineering student at the University of Michigan, class of 2029. I build robots and the electronics and code that run them.",
-  meta: "Dean's List and University Honors, Winter 2026. Michigan Research and Discovery Scholars.",
-  tools: "SolidWorks, Fusion 360, Siemens NX, KiCad, MATLAB, Python, C++, Arduino",
+  say: "Mechanical engineering student at the University of Michigan, class of 2029. I design and build mechanisms and robots, along with the electronics and code that run them.",
+  meta: "Dean's List and University Honors, Winter 2026. Michigan Research and Discovery Scholars. Summer 2026 at Shanghai Jiao Tong University.",
+  tools: "SolidWorks, Fusion 360, Siemens NX, KiCad, MATLAB, Python, C++, Arduino, Teensy, ESP32. Shop-trained at U-M's Wilson Center on the manual mill, sheet-metal shear, punch and brake, band saw, drill press and tapping; now making jig blocks.",
   resume: "assets/doc/connor-madriago-resume.pdf",
   note: "Open to summer 2027 internships.",
   links: [
@@ -36,7 +36,7 @@ const all = [
     id: "gap-vehicle",
     group: "projects",
     title: "Gap-crossing vehicle",
-    line: "Built the electronics and wrote both Arduino programs. Crossed ==400 mm in about 10 s==: twice the required gap in a twelfth of the time.",
+    line: "Co-designed the servo linkage and drawer-slide mechanism, built the electronics and wrote both Arduino programs. Crossed ==400 mm in about 10 s==: twice the required gap in a twelfth of the time.",
     when: "2026",
     cover: heroPhoto,
     stamp: ["Asked: 200 mm in 2 min", "Tested: 400 mm in about 10 s"],
@@ -94,7 +94,8 @@ const all = [
           text("How it works", [
             "Four servos swing acrylic linkages that push the front and rear wheel modules out along steel drawer slides. Each side is a four-bar linkage with one degree of freedom, so a single servo angle sets how far it extends. At least four wheels are on a table at every point in the crossing.",
             "There were two versions of the control. The flowchart in our report runs on timing alone: extend the arms 48°, drive for 2.3 s, stop. The firmware I wrote later adds a downward ultrasonic sensor. Five readings past 20 cm mean the nose is over the gap, and when the readings come back under 20 cm the far wheels are on the table, so the motors stop and the arms retract.",
-          ])
+          ]),
+          text("Sizing the arm servos", ["The arm joint needed 11.7 kg·cm to hold the extended module. With a safety factor of 2 that is 23.4 kg·cm, so we used 35 kg·cm servos."])
         ),
         stack(
           text("Electronics", [
@@ -149,10 +150,7 @@ const all = [
           img("gap-vehicle-control-algorithm.png", 1000, 1310, "Flowchart of the launch loop: compress arms, expand arms, send go, wait, send stop, compress arms, repeat."),
           "The crossing sequence as drawn in our report. Left column is Arduino A, right is Arduino B."
         ),
-        stack(
-          fig(img("gap-vehicle-extra-6.jpg", 1800, 602, "Exploded CAD view of the three chassis plates with standoffs, driver boards and the honeycomb shell."), "Chassis plates, exploded.", [], { bare: true }),
-          text("Sizing the arm servos", ["The arm joint needed 11.7 kg·cm to hold the extended module. With a safety factor of 2 that is 23.4 kg·cm, so we used 35 kg·cm servos."])
-        ),
+        fig(img("gap-vehicle-extra-6.jpg", 1800, 602, "Exploded CAD view of the three chassis plates with standoffs, driver boards and the honeycomb shell."), "Chassis plates, exploded.", [], { bare: true }),
       ]),
     ],
   },
@@ -184,6 +182,7 @@ const all = [
     hero: {
       type: "model",
       src: "assets/model/rov.glb",
+      poster: "assets/img/rov-frame-side-lit.jpg",
       alt: "Line drawing of the ROV's CAD model, slowly turning.",
       caption: "The team's CAD assembly, the same file the simulator loads. Drag to turn it.",
       notes: [
@@ -456,27 +455,28 @@ const all = [
     id: "dj",
     group: "projects",
     title: "DJ controller",
-    line: "Solo project: a parametric Fusion 360 enclosure and four custom PCBs. Cut the hub's worst ground drop ==from 1,001 mV to 12 mV==.",
+    line: "Designed solo: a parametric Fusion 360 enclosure, printed button mechanisms and four custom PCBs. Cut the hub's worst ground drop ==from 1,001 mV to 12 mV==.",
     when: "2026",
     cover: img("dj-cad-whole.jpg", 1800, 1108, "CAD render of a full-size DJ controller with two jog wheels, a mixer in the middle and a screen at the back."),
     stamp: ["1,852 timeline features", "4 boards, 441 footprints"],
     specs: [
-      ["Status", "Designed and checked; fabrication next"],
+      ["Status", "Designed and checked; frame mostly printed, boards next"],
       ["Boards", "Hub, deck front, deck rear, jog LED ring"],
       ["Brains", "Teensy 4.1 hub, ESP32-S3 in each deck"],
       ["Tools", "Fusion 360, KiCad 10, AI agents under my review"],
     ],
-    lede: "A four-channel DJ controller I'm designing myself, from the case down to the circuit boards. Reworking the hub board's ground return cut its worst voltage drop ==from 1,001 mV to 12 mV==. The enclosure and all four boards are designed and checked; fabrication is next.",
+    lede: "A four-channel DJ controller I'm designing myself, from the case and the button mechanisms down to the circuit boards. Reworking the hub board's ground return cut its worst voltage drop ==from 1,001 mV to 12 mV==. The enclosure and all four boards are designed and checked, most of the frame is printed and the parts are in hand; ordering the boards is next.",
     facts: [
       ["When", "June 2026 to now"],
       ["Where", "Personal project"],
       ["Team", "Solo. I direct AI agents for the KiCad scripting and check every change"],
-      ["Status", "Enclosure CAD and four boards designed and checked; fabrication next"],
+      ["Status", "Enclosure CAD and four boards designed and checked. Frame mostly printed and parts in hand; boards not ordered yet"],
       ["Built with", "Fusion 360, KiCad 10, Teensy 4.1, ESP32-S3, Python"],
     ],
     hero: {
       type: "model",
       src: "assets/model/dj-enclosure.glb",
+      poster: "assets/img/dj-cad-whole.jpg",
       look: "lines",
       zUp: false,
       alt: "3D model of the DJ controller enclosure, slowly turning.",
@@ -532,7 +532,23 @@ const all = [
             "Every edit followed the same gate: back up the board file with a checksum, make one change, re-run the checks, compare with the numbers before. I stopped one step halfway when it turned out to rest on a wrong assumption, and planned it again.",
           ]),
           text("How I use AI agents", [
-            "I direct AI coding agents that drive KiCad and Fusion 360 through tool bridges. I set the architecture and the pass criteria, and nothing is kept until I have checked it.",
+            "I direct AI coding agents that drive KiCad and Fusion 360 through tool bridges, including a Fusion 360 bridge I set up so an agent can read and edit the model. I set the architecture and the pass criteria, and nothing is kept until I have checked it.",
+            "The design calls are mine, from the three-module layout to the plunger pads below.",
+          ])
+        ),
+      ]),
+      cols([
+        text("Pads that reach their switches", [
+          "The tact switches I already owned are only 3.98 mm tall, which left a 6.4 mm gap between the switch and the underside of each pad. A flat 2 mm silicone pad can't bridge that, so I borrowed the idea from mechanical keyboards: a printed translucent PETG plunger per pad.",
+          "Each plunger is 21.4 mm square in a 22 mm guide, 0.3 mm of clearance per side, with a chamfered foot that centres it on the switch. A 24 mm silicone pad sits on top, trapped by the 22 mm opening in the top plate, so a press anywhere on the pad reaches the switch and the LED underneath shines through.",
+        ]),
+        stack(
+          text("The rest of the controls", [
+            "CUE and PLAY use the same idea with a round printed cap: a 21.7 mm body guided by the plate hole and a 25 mm flange that stops it rattling. The 70 smaller buttons press onto taller 6 × 6 × 13 mm switches through 3.1 mm press-fit sockets in their caps.",
+            "Each jog wheel is a 190 mm platter turning on a 6001 bearing around a fixed 70 mm centre post. A magnetic encoder reads 4,096 positions per turn; touching the top versus grabbing the rim tells scratching from nudging.",
+          ]),
+          text("Making the parts", [
+            "I designed single-cavity test pieces to check the 0.3 mm fit and the 3.1 mm press fit before printing the full run. The 32 pads will be hand-cut from 2 mm translucent silicone sheet against a printed template: laser-cutting chars silicone, and a die-cut run was not worth the price.",
           ])
         ),
       ]),
@@ -552,7 +568,7 @@ const all = [
       cols(
         [
           fig(img("dj-pcb-faders-encoders.jpg", 1400, 1050, "A hand holding the main circuit board of a commercial DJ controller, with a fader, buttons and encoders."), "The main board from a commercial controller, opened up for reference."),
-          fig(img("dj-teensy-breadboard.jpg", 1400, 1866, "A Teensy microcontroller board plugged into a breadboard on a wooden table."), "An early bench test in April 2026, before the design work: a Teensy on a breadboard."),
+          fig(img("dj-teensy-breadboard.jpg", 1400, 1866, "A Teensy microcontroller board plugged into a breadboard on a wooden table."), "An early bench test in April 2026, before the design work: a Teensy on a breadboard. The project started with taking apart an old iPad DJ controller and tracing its board with a multimeter to see what a Teensy could read."),
         ],
         "left"
       ),
@@ -579,7 +595,7 @@ const all = [
     id: "gridnode",
     group: "projects",
     title: "GridNode",
-    line: "==Second Prize==, Shanghai Division, in a field of 205 teams. I delivered our pitch.",
+    line: "Pitched our design to the judges and won ==Second Prize==, Shanghai Division, out of 205 teams.",
     when: "2026",
     cover: img("gridnode-os.jpg", 1280, 800, "A dark engineering dashboard showing a 3D layout of a charging site with a compute container, transformer and chargers."),
     stamp: ["205 teams entered", "60 reached the final"],
@@ -633,17 +649,17 @@ const all = [
     id: "local-ai",
     group: "side",
     title: "Local models and agents",
-    line: "Built my own local AI stack: a 262k-context model at ==39.7 tok/s== on a laptop, and agents that run on it.",
+    line: "Built my own local AI stack: a 262k-context model at ==50 to 60 tok/s==, up to 85, on a laptop, and agents that run on it.",
     when: "2026",
     cover: img("autopilot-plan.jpg", 1600, 928, "Control panel showing a goal broken into a checklist of completed steps."),
-    stamp: ["39.7 tok/s median, 262k context", "one laptop, no cloud"],
+    stamp: ["50 to 60 tok/s, up to 85", "262k context, one laptop, no cloud"],
     specs: [
       ["Machine", "MacBook Pro, M4 Max, 128 GB"],
       ["Serving now", "Qwen3.8 Flash Next with an MTP head, llama.cpp under Hermes Agent"],
-      ["Measured", "39.7 tok/s median generation, 56.5% of drafted tokens accepted"],
+      ["Measured", "50 to 60 tok/s generation, up to 85; 70 to 90% of drafted tokens accepted"],
       ["Built on it", "Game autopilot, DMX light show, overnight coding agent"],
     ],
-    lede: "Since March I have been running open models on my own laptop: Qwen3.6 and 3.8 in 27B, 35B-A3B and Flash Next sizes, plus Gemma, GLM and Llama for comparison. I started in LM Studio, built llama.cpp from source in April, and now serve a 262k-context model with a multi-token-prediction head under Hermes Agent at ==39.7 tokens per second== median. Then I build agents on top of it.",
+    lede: "Since March I have been running open models on my own laptop: Qwen3.6 and 3.8 in 27B, 35B-A3B and Flash Next sizes, plus Gemma, GLM and Llama for comparison. I started in LM Studio, built llama.cpp from source in April, and now serve a 262k-context model with a multi-token-prediction head under Hermes Agent at ==50 to 60 tokens per second==, peaking around 85. Then I build agents on top of it.",
     facts: [
       ["When", "March 2026 to now"],
       ["Where", "Personal projects"],
@@ -663,7 +679,7 @@ const all = [
           text("Multi-token prediction", [
             "Flash Next ships with an optional MTP head: a small extra network that guesses the next three tokens, which the main model then checks in a single pass. Every accepted guess is a token that did not need its own forward pass.",
             "Hermes rebuilds its model catalog every six hours and dropped my custom entry each time. I wrote a ten-line patch so an entry pairing the model with its Q4_0 MTP head and vision projector survives the refresh, hard-linked the 84 GB of weights from LM Studio's folder instead of copying them, and wrote recovery steps for after Hermes updates.",
-            "Over 4,062 requests the head's guesses were accepted 56.5% of the time, about 2.84 tokens per step.",
+            "Over 4,062 requests in early November the head's guesses were accepted 56.5% of the time, about 2.84 tokens per step. Once I tuned the server so agents stop competing for it, acceptance runs 70 to 90% and generation 50 to 60 tokens per second.",
           ])
         ),
         stack(
@@ -676,7 +692,7 @@ const all = [
               ["Speculation", "MTP head, Q4_0, 2.2 GB, draft depth 3"],
               ["Context", "262,144 tokens, 4 slots sharing one KV cache"],
               ["KV cache", "q8_0 keys and values, flash attention on"],
-              ["Generation", "39.7 tok/s median, 71.9 best"],
+              ["Generation", "50 to 60 tok/s, up to 85"],
               ["Prompt processing", "369 tok/s median, 529 best"],
               ["Largest prompt", "204,100 tokens"],
             ],
@@ -836,11 +852,11 @@ const all = [
     id: "baja",
     group: "teams",
     title: "Michigan Baja Racing",
-    line: "Suspension subteam. Rebuilt the CVTs on several of the team's off-road cars.",
+    line: "Suspension subteam. Tore down and rebuilt the CVTs on several of the team's off-road cars.",
     when: "2026 to now",
     cover: { plate: ["Baja", "Suspension subteam"] },
     specs: [["Role", "Team member, suspension"], ["Where", "University of Michigan"]],
-    detail: "Took the CVTs apart, rebuilt them and worked through how they are designed.",
+    detail: "Took the CVTs apart, rebuilt them and worked through how they are designed. New-member project: repairing the CVT cases on four of the team's older cars before Winter Baja, and learning how a CVT case is made and fixed.",
     blocks: [],
   },
   {
@@ -854,8 +870,24 @@ const all = [
     detail: "CAD team member on the landing pad subsystem.",
     blocks: [],
   },
+  {
+    id: "robot",
+    group: "projects",
+    title: "Room-cleaning robot",
+    line: "Solo build, early stages: a one-arm mobile robot that puts clothes in the hamper, bins trash and puts shoes away, with a local AI model choosing what to pick up.",
+    when: "2026 to now",
+    cover: { plate: ["Robot", "Work in progress"] },
+    specs: [
+      ["Status", "Early stages: requirements set, architecture chosen, CAD next"],
+      ["Brains", "Local vision model on my Mac over Wi-Fi; Teensy and ESP32 run the motors"],
+      ["Hardware", "One geared arm and gripper, 3D-printed and machined parts"],
+      ["Target", "Under $70 in new parts; runs for hours on its own"],
+    ],
+    detail: "I set the jobs in priority order: clothes into a low hamper first, then trash, then shoes. The AI runs off-board on my laptop and only picks targets; motor limits, stall timeouts and an emergency stop that cuts motor power stay in firmware and hardware.",
+    blocks: [],
+  },
 ];
 
 // Display order on the index and for Previous/Next on the sheets.
-const order = ["gap-vehicle", "dj", "rov", "tracker", "drone-swarm", "gridnode", "frc", "baja", "masa", "atombot", "local-ai"];
+const order = ["gap-vehicle", "rov", "dj", "drone-swarm", "tracker", "robot", "gridnode", "frc", "baja", "masa", "atombot", "local-ai"];
 export const items = order.map((id) => all.find((it) => it.id === id));

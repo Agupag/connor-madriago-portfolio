@@ -550,6 +550,7 @@ const MODELS = [
   { date: "Jun 7", name: "Llama 3.3 70B", how: "Q8_0 GGUF, LM Studio", tps: 6.7, range: "6.7 tok/s", note: "A dense 70B fits in 128 GB at Q8, but it is too slow for agent loops." },
   { date: "Oct 20", name: "Qwen3.8 Flash Next", how: "UD-IQ4_XS, about 94 GB, LM Studio", tps: 34, range: "30 to 36 tok/s", note: "262k context, prompts up to 117k tokens. Too big to sit beside a second model in LM Studio, which unloaded one mid-answer when the other was called." },
   { date: "Nov 4", name: "Qwen3.8 Flash Next + MTP", how: "IQ3_S with a Q4_0 MTP head, Hermes on llama.cpp", tps: 39.7, best: 71.9, range: "39.7 tok/s median, 71.9 best", note: "Measured over 3,839 generations in the server log. Prompt processing 369 tok/s median. 56.5% of drafted tokens accepted, 2.84 tokens per step." },
+  { date: "Nov 24", name: "Qwen3.8 Flash Next + MTP, tuned", how: "Same model, one agent on the server at a time", tps: 55, best: 85, range: "50 to 60 tok/s, up to 85", note: "After I tuned how many agents share the server. Agents competing for it had been dragging generation down. 70 to 90% of drafted tokens accepted." },
 ];
 
 export function ModelLog() {
